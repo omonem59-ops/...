@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For Rody 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Amiri&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(120deg,#081c2f,#0f4c75,#3282b8);
+    color:white;
+    font-family:'Amiri',serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* قلوب */
+.heart{
+    position:absolute;
+    color:rgba(173,216,230,0.6);
+    font-size:20px;
+    animation:float 12s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh); opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+
+#login, #content{
+    animation:fadeIn 2s ease;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    outline:none;
+    font-size:16px;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 25px;
+    border:none;
+    border-radius:20px;
+    background:#4da3ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#content{
+    display:none;
+    max-width:850px;
+    padding:25px;
+}
+
+.message{
+    font-size:22px;
+    line-height:2;
+    white-space:pre-line;
+}
+
+.signature{
+    margin-top:30px;
+    font-family:'Great Vibes',cursive;
+    font-size:36px;
+    color:#bfe9ff;
+    opacity:0;
+    animation:fadeIn 2s ease forwards;
+    animation-delay:1s;
+}
+
+.footer{
+    margin-top:10px;
+    font-size:14px;
+    opacity:0;
+    animation:fadeIn 2s ease forwards;
+    animation-delay:2s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(15px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- قلوب -->
+<span class="heart" style="left:10%;animation-delay:0s;">💙</span>
+<span class="heart" style="left:30%;animation-delay:4s;">💙</span>
+<span class="heart" style="left:50%;animation-delay:2s;">💙</span>
+<span class="heart" style="left:70%;animation-delay:6s;">💙</span>
+<span class="heart" style="left:90%;animation-delay:3s;">💙</span>
+
+<div id="login">
+    <h2>💙 Enter the password 💙</h2>
+    <input type="password" id="pass" placeholder="Password">
+    <br>
+    <button onclick="check()">Enter</button>
+</div>
+
+<div id="content">
+    <div id="typing" class="message"></div>
+
+    <div class="signature">
+        for Rody my nono 🥹
+    </div>
+
+    <div class="footer">💙</div>
+</div>
+
+<audio id="music" loop>
+    <source src="https://files.catbox.moe/8x5x1z.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = `
+رودي انت حبيبة عمري وانا عمري ما كدبت عليكي
+مكنتيش تستحقي أي قرف حصل مني أو أي غلطة مني
+
+انا غلطت كتير اوي بس اتغيرت ومستعد اعمل أي حاجة عشانك
+بس تسامحيني
+
+ربنا يعلم حالتي عاملة إزاي من ساعة ما زعلتك
+بس والله العظيم ما قادر
+
+انا بحبك اوي اوي اوي والله العظيم
+وعمري ما اتكلمت وحش في وجودك
+
+انا اسف على غبائي دايمًا
+ودايما هكون أحسن عشانك
+
+Maybe not today
+Maybe not tomorrow
+Maybe not after tomorrow
+But one day إن شاء الله 💙💍
+`;
+
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+
+function check(){
+    let p = document.getElementById("pass").value;
+    if(p === "2462008"){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        document.getElementById("music").play();
+        typeWriter();
+    }else{
+        alert("Wrong password 💔");
+    }
+}
+</script>
+
+</body>
+</html>
